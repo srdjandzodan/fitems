@@ -4,10 +4,13 @@ import {
   Loader2,
   AlertCircle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Phone,
   Instagram,
   MapPin,
   Play,
+  Star,
 } from 'lucide-react';
 import {
   BOOKING_SERVICE_OPTIONS,
@@ -47,6 +50,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
   const [activeReel, setActiveReel] = useState<InstagramReel | null>(null);
 
+  // Reviews carousel state
+  const reviewsSliderRef = useRef<HTMLDivElement | null>(null);
+  const [activeReviewIndex, setActiveReviewIndex] = useState(0);
+  const [isReviewsPaused, setIsReviewsPaused] = useState(false);
+
   // Brevo reservation form state
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const [name, setName] = useState('');
@@ -57,6 +65,66 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+
+  const getReviewCardStep = () => {
+    const container = reviewsSliderRef.current;
+    if (!container) return 320;
+    const firstCard = container.firstElementChild as HTMLElement | null;
+    if (!firstCard) return 320;
+    return firstCard.offsetWidth + 20; // gap-5 = 20px
+  };
+
+  const scrollToReview = (index: number) => {
+    const container = reviewsSliderRef.current;
+    if (!container) return;
+    const step = getReviewCardStep();
+    const clamped = Math.max(0, Math.min(CLIENT_QUOTES.length - 1, index));
+    container.scrollTo({ left: clamped * step, behavior: 'smooth' });
+    setActiveReviewIndex(clamped);
+  };
+
+  const stepReviews = (direction: -1 | 1) => {
+    const container = reviewsSliderRef.current;
+    if (!container) return;
+    const step = getReviewCardStep();
+    const maxScroll = Math.max(0, container.scrollWidth - container.clientWidth);
+
+    if (direction === 1) {
+      if (container.scrollLeft >= maxScroll - 8) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        container.scrollTo({
+          left: Math.min(maxScroll, container.scrollLeft + step),
+          behavior: 'smooth',
+        });
+      }
+    } else {
+      if (container.scrollLeft <= 8) {
+        container.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        container.scrollTo({
+          left: Math.max(0, container.scrollLeft - step),
+          behavior: 'smooth',
+        });
+      }
+    }
+  };
+
+  const handleReviewsScroll = () => {
+    const container = reviewsSliderRef.current;
+    if (!container) return;
+    const step = getReviewCardStep();
+    const index = Math.round(container.scrollLeft / step);
+    setActiveReviewIndex(Math.max(0, Math.min(CLIENT_QUOTES.length - 1, index)));
+  };
+
+  useEffect(() => {
+    if (isReviewsPaused) return;
+    const timer = window.setInterval(() => {
+      stepReviews(1);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isReviewsPaused]);
 
   useEffect(() => {
     if (selectedProgram) {
@@ -585,19 +653,102 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          {/* Kratke izjave */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CLIENT_QUOTES.map((item, idx) => (
-              <figure
-                key={idx}
-                className="bg-[#14160F] border border-[#22251D] rounded-[18px] p-5 flex flex-col justify-between gap-2"
-              >
-                <blockquote className="text-[15px] leading-[1.5] font-medium text-[#F4F5EF]">
-                  „{item.quote}”
-                </blockquote>
-                <figcaption className="text-xs text-[#B5B9AA]">{item.author}</figcaption>
-              </figure>
-            ))}
+          {/* Recenzije članova (Slider) */}
+          <div
+            className="mt-12 sm:mt-16"
+            onMouseEnter={() => setIsReviewsPaused(true)}
+            onMouseLeave={() => setIsReviewsPaused(false)}
+            onTouchStart={() => setIsReviewsPaused(true)}
+            onFocus={() => setIsReviewsPaused(true)}
+            onBlur={() => setIsReviewsPaused(false)}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+              <div>
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8F03C] mb-1.5">
+                  Recenzije članova
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#F4F5EF]">
+                  Stvarne poruke i utisci vežbača
+                </h3>
+              </div>
+
+              <div className="flex items-center gap-2.5 self-start sm:self-auto">
+                <button
+                  type="button"
+                  onClick={() => stepReviews(-1)}
+                  aria-label="Prethodna recenzija"
+                  className="w-10 h-10 rounded-full border border-[#2E3128] hover:border-[#C8F03C] bg-[#16180F] text-[#F4F5EF] hover:text-[#C8F03C] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepReviews(1)}
+                  aria-label="Sledeća recenzija"
+                  className="w-10 h-10 rounded-full border border-[#2E3128] hover:border-[#C8F03C] bg-[#16180F] text-[#F4F5EF] hover:text-[#C8F03C] flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              ref={reviewsSliderRef}
+              onScroll={handleReviewsScroll}
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth -mx-6 px-6 sm:mx-0 sm:px-0 pb-3 no-scrollbar"
+            >
+              {CLIENT_QUOTES.map((item, idx) => (
+                <figure
+                  key={idx}
+                  className="flex-none w-[86%] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] snap-start bg-[#14160F] border border-[#22251D] hover:border-[#2E3128] rounded-[18px] p-6 flex flex-col justify-between gap-4 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#22251D]">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-full bg-[#0E0F0C] border border-[#2E3128] text-[#C8F03C] font-bold text-xs flex items-center justify-center shrink-0">
+                          {item.initials}
+                        </div>
+                        <div className="min-w-0">
+                          <figcaption className="text-sm font-bold text-[#F4F5EF] truncate">
+                            {item.author}
+                          </figcaption>
+                          <p className="text-xs text-[#B5B9AA] truncate">{item.context}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-0.5 shrink-0" aria-label="Ocena 5 od 5">
+                        {[...Array(5)].map((_, sIdx) => (
+                          <Star
+                            key={sIdx}
+                            className="w-3.5 h-3.5 fill-[#C8F03C] text-[#C8F03C]"
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <blockquote className="text-[15px] leading-[1.6] text-[#D6D9CC]">
+                      „{item.quote}”
+                    </blockquote>
+                  </div>
+                </figure>
+              ))}
+            </div>
+
+            {/* Dot indicators */}
+            <div className="flex items-center justify-center gap-2 mt-4">
+              {CLIENT_QUOTES.map((item, idx) => {
+                const isActive = idx === activeReviewIndex;
+                return (
+                  <button
+                    key={item.author + idx}
+                    type="button"
+                    onClick={() => scrollToReview(idx)}
+                    aria-label={`Prikaži recenziju ${idx + 1}: ${item.author}`}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      isActive ? 'w-6 bg-[#C8F03C]' : 'w-2 bg-[#2E3128] hover:bg-[#5A5E52]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

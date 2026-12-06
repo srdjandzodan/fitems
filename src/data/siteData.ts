@@ -228,28 +228,46 @@ export const CLIENT_RESULTS = [
 
 export const CLIENT_QUOTES = [
   {
-    quote: 'Mesto gde ulaziš bez straha, stida.',
-    author: 'Google recenzija · nikad pre nije trenirala',
+    quote:
+      'Oduševljena sam celokupnim pristupom i atmosferom. Vuk pažljivo prati napredak, prilagođava treninge individualnim ciljevima i uvek ima razumevanja za moj promenljiv poslovni raspored. Već posle mesec dana sam primetila razliku u obimu i ne planiram da stanem. Topla preporuka!',
+    author: 'Vanja',
+    initials: 'VA',
+    context: 'Mesec dana · već manji obimi',
   },
   {
-    quote: 'Konačno studio gde se trenira.',
-    author: 'Jelena',
+    quote:
+      'Mesto na kom se čovek oseća kao kod kuće — gde ulaziš bez straha i stida, sa osmehom. Nikada pre nisam bila u teretani niti na spravama, odvojila sam vreme pored dece i obaveza i svakom bih preporučila, jer ovo nije samo gubljenje kilograma, već pravo rasterećenje posle dana.',
+    author: 'Sandra',
+    initials: 'SA',
+    context: 'Prvi put na treningu · bez straha i stida',
   },
   {
-    quote: 'Pored njih ne može da se odustane.',
-    author: 'Maja',
+    quote:
+      'Jako sam zadovoljna rezultatima — već skoro tri meseca treniram i osećam ne samo fizičko, nego i mentalno olakšanje. Do sada nisam imala osećaj da se iskreno radujem treningu i da jedva čekam opet da dođem, sve zahvaljujući treneru i pozitivnoj energiji u studiju.',
+    author: 'Lara',
+    initials: 'LA',
+    context: 'Skoro 3 meseca treninga',
   },
   {
-    quote: 'Treninzi kratki, a efektni.',
-    author: 'Google recenzija',
+    quote:
+      'Prezadovoljan sam treninzima — najviše mi odgovaraju fleksibilnost i opuštenost, sve se lako dogovorimo! Puno se bolje osećam, imam više energije i mnogo mi je lakše da sedim ceo dan na poslu. Treninzi su zanimljivi i motiviše me konstantan napredak.',
+    author: 'Jovan',
+    initials: 'JO',
+    context: 'Više energije i lakše sedenje na poslu',
   },
   {
-    quote: 'Sa Vukom nema zezanja.',
-    author: 'Jelena · ne voli klasičnu teretanu',
+    quote:
+      'Veoma sam zadovoljna treninzima do sada. Atmosfera u studiju je prijatna, a trener je uvek otvoren za sva pitanja i posvećen svakom vežbaču. Osećam se energičnije, nadutost je manja i razliku primećujem ne samo ja već i drugi — tri meseca bez preskočenog treninga sve govori.',
+    author: 'Milica',
+    initials: 'MI',
+    context: '3 meseca bez preskočenog treninga',
   },
   {
-    quote: 'Prija za telo i za glavu.',
-    author: 'Jelena · vakum trening',
+    quote:
+      'Najviše mi se sviđa fleksibilnost zakazivanja termina jer radite i pre podne i posle podne. Meni najviše prija traka pošto volim kardio — brzo se vidi izduvavanje i topljenje u predelu donjeg stomaka, a u kombinaciji sa sculpt i EMS treningom stomak se još više zategne.',
+    author: 'Članica studija',
+    initials: 'NF',
+    context: 'Vakum traka + EMS · termini pre i posle podne',
   },
 ];
 
@@ -259,8 +277,8 @@ export const CLIENT_STORIES = [
     city: 'Nova Pazova',
     result: '−5 kg i −15 cm u struku',
     quote:
-      'Za mesec dana — 5 kg manje i 15 cm u obimu struka. Zahvalna sam Vuku i Lazaru što su uvek bili tu za mene sa mojim radnim vremenom. Da nije bilo njihove podrške, teško bih ovo postigla.',
-    tag: 'EMS + Ishrana',
+      'Za mesec dana — 5 kg manje i 15 cm u obimu struka. Zahvalna sam na podršci oko mog ludog radnog vremena. Da nije bilo vas, teško bih ovo uspela — pored EMS-a i vakuma rezultati su vidljivi, idemo dalje!',
+    tag: 'EMS + Vakum',
     avatar: 'JO',
   },
   {
@@ -283,11 +301,11 @@ export const CLIENT_STORIES = [
   },
   {
     name: 'Tamara',
-    city: 'Batajnica',
-    result: '3 meseca u kontinuitetu',
+    city: 'Nova Pazova',
+    result: '8 treninga u 2 nedelje',
     quote:
-      'Osećam se energičnije, manja nadutost, razliku primećujem i ja i okolina. Tri meseca bez preskočenog treninga — atmosfera u studiju je prijatna i trener je posvećen svakom vežbaču.',
-    tag: 'Kondicija & Energija',
+      'Fleksibilni ste, sa mojim radnim vremenom mi to baš znači. Treninzi su mi super, nije mi naporno da dolazim — atmosfera je opuštena, komunikacija odlična, vezala sam 8 treninga u 2 nedelje i već primećujem da je obim struka manji.',
+    tag: 'Fleksibilni termini',
     avatar: 'TA',
   },
   {
