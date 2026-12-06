@@ -253,6 +253,130 @@ export const CLIENT_QUOTES = [
   },
 ];
 
+export const CLIENT_STORIES = [
+  {
+    name: 'Jovana',
+    city: 'Nova Pazova',
+    result: '−5 kg i −15 cm u struku',
+    quote:
+      'Za mesec dana — 5 kg manje i 15 cm u obimu struka. Zahvalna sam Vuku i Lazaru što su uvek bili tu za mene sa mojim radnim vremenom. Da nije bilo njihove podrške, teško bih ovo postigla.',
+    tag: 'EMS + Ishrana',
+    avatar: 'JO',
+  },
+  {
+    name: 'Milica',
+    city: 'Stara Pazova',
+    result: '−9 kg i osećaj lakoće',
+    quote:
+      'Izgubila sam 9 kg i obimi su se smanjili. Moj posao je vezan za sedenje — uz treninge na spravama izbacila sam tečnost koja se zadržavala u donjem delu tela. Preporuka za New Fitems!',
+    tag: 'Vakum + EMS',
+    avatar: 'MI',
+  },
+  {
+    name: 'Marija',
+    city: 'Nova Pazova',
+    result: 'Zategnuto telo za 1.5 mesec',
+    quote:
+      'Prezadovoljna sam treninzima i atmosferom. Nisam očekivala ovakve rezultate za samo mesec i po dana. Telo je zategnuto, kondicija bolja, mišići definisaniji. Vuk i Lazar su sjajan tim!',
+    tag: 'EMS + Madero',
+    avatar: 'MA',
+  },
+  {
+    name: 'Tamara',
+    city: 'Batajnica',
+    result: '3 meseca u kontinuitetu',
+    quote:
+      'Osećam se energičnije, manja nadutost, razliku primećujem i ja i okolina. Tri meseca bez preskočenog treninga — atmosfera u studiju je prijatna i trener je posvećen svakom vežbaču.',
+    tag: 'Kondicija & Energija',
+    avatar: 'TA',
+  },
+  {
+    name: 'Sandra',
+    city: 'Nova Pazova',
+    result: 'Sa 96.7 kg na 90 kg',
+    quote:
+      'Ja sam osoba koja nikad nije volela klasičnu teretanu — ali u ovom studiju mi je trening pravo uživanje. Sa 96.7 kg došli smo do 90 kg i nastavljamo dalje sa osmehom!',
+    tag: 'Transformacija',
+    avatar: 'SA',
+  },
+  {
+    name: 'Dragana',
+    city: 'Nova Pazova',
+    result: 'Čak do −16 cm u obimima',
+    quote:
+      'Veoma sam zadovoljna treninzima i rezultatima. Obim se smanjio čak do 16 cm na pojedinim delovima tela. Treneri su izuzetno komunikativni i posvećeni. Sve preporuke!',
+    tag: 'Madero + Vakum',
+    avatar: 'DR',
+  },
+];
+
+export interface InstagramReel {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  thumbnailUrl: string;
+  reelUrl: string;
+  embedUrl: string;
+}
+
+export const INSTAGRAM_REELS: InstagramReel[] = [
+  {
+    id: 'DcjJEo5MyVZ',
+    title: 'Maja se uz EMS trening oblikovala i zategla',
+    category: 'Rezultati',
+    description: 'Transformacija i oblikovanje tela uz redovan EMS trening i posvećenost.',
+    thumbnailUrl: '/images/reel-1.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DcjJEo5MyVZ/',
+    embedUrl: 'https://www.instagram.com/reel/DcjJEo5MyVZ/embed/',
+  },
+  {
+    id: 'DMfndpJtsF4',
+    title: 'Ovo sam ja danas!',
+    category: 'Rezultati',
+    description: 'Vidljiva promena, nova energija i ponos na postignute rezultate.',
+    thumbnailUrl: '/images/reel-2.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DMfndpJtsF4/',
+    embedUrl: 'https://www.instagram.com/reel/DMfndpJtsF4/embed/',
+  },
+  {
+    id: 'DZaUtZwsrFk',
+    title: 'Izgubila sam 7 kilograma!',
+    category: 'Rezultati',
+    description: 'Konkretan gubitak 7 kg uz 30-minutne vođene treninge i plan ishrane.',
+    thumbnailUrl: '/images/reel-3.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DZaUtZwsrFk/',
+    embedUrl: 'https://www.instagram.com/reel/DZaUtZwsrFk/embed/',
+  },
+  {
+    id: 'DYAPfADM3c1',
+    title: 'Od kad sam krenula osećam se mnogo bolje',
+    category: 'Rezultati',
+    description: 'Više energije u toku dana, manje napetosti u leđima i osećaj lakoće.',
+    thumbnailUrl: '/images/reel-4.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DYAPfADM3c1/',
+    embedUrl: 'https://www.instagram.com/reel/DYAPfADM3c1/embed/',
+  },
+  {
+    id: 'DTx1kDcDJvO',
+    title: 'Smršala sam 5kg uz 2 sata nedeljno',
+    category: 'Rezultati',
+    description: 'Maksimalna efikasnost za zauzete dame koje imaju samo 2 sata nedeljno.',
+    thumbnailUrl: '/images/reel-5.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DTx1kDcDJvO/',
+    embedUrl: 'https://www.instagram.com/reel/DTx1kDcDJvO/embed/',
+  },
+  {
+    id: 'DXmrViGDBgD',
+    title: 'Kratka poruka za sve mame',
+    category: 'Rezultati',
+    description: 'Iskrena poruka podrške za sve mame koje žele da povrate svoju formu.',
+    thumbnailUrl: '/images/reel-6.jpg',
+    reelUrl: 'https://www.instagram.com/reel/DXmrViGDBgD/',
+    embedUrl: 'https://www.instagram.com/reel/DXmrViGDBgD/embed/',
+  },
+];
+
 export const TEAM_MEMBERS = [
   {
     name: 'Vuk Đorić',

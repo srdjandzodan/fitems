@@ -7,14 +7,18 @@ import {
   Phone,
   Instagram,
   MapPin,
+  Play,
 } from 'lucide-react';
 import {
   BOOKING_SERVICE_OPTIONS,
   CLIENT_QUOTES,
   CLIENT_RESULTS,
+  CLIENT_STORIES,
   CONTACT_INFO,
   DEFAULT_BOOKING_SERVICE,
   GOAL_OPTIONS,
+  INSTAGRAM_REELS,
+  InstagramReel,
   NF_METHOD_STEPS,
   PAIN_POINTS,
   PHILOSOPHY_PILLARS,
@@ -25,6 +29,8 @@ import {
   TEAM_MEMBERS,
   TRANSFORMATION_TOOLS,
 } from '../../data/siteData';
+import { BeforeAfterSlider } from '../BeforeAfterSlider';
+import { InstagramReelModal } from '../InstagramReelModal';
 
 interface HomePageProps {
   selectedProgram: string;
@@ -39,6 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const [activeReel, setActiveReel] = useState<InstagramReel | null>(null);
 
   // Brevo reservation form state
   const nameInputRef = useRef<HTMLInputElement | null>(null);
@@ -348,8 +355,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* PRE I POSLE TRANSFORMACIJA (PRE PAKETA) */}
+      <BeforeAfterSlider onScrollToForm={() => onScrollToSection('prijava')} />
+
       {/* 7. PROGRAMI */}
-      <section id="programi" className="py-14 sm:py-24">
+      <section id="programi" className="py-14 sm:py-24 border-t border-[#22251D]">
         <div className="max-w-[1200px] mx-auto px-6">
           <p className="text-[13px] font-semibold tracking-[0.14em] uppercase text-[#C8F03C] mb-3.5">
             Programi
@@ -467,28 +477,125 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 9. ISKUSTVA KLIJENATA */}
-      <section className="py-14 sm:py-24">
+      <section id="iskustva" className="py-14 sm:py-24">
         <div className="max-w-[1200px] mx-auto px-6">
           <p className="text-[13px] font-semibold tracking-[0.14em] uppercase text-[#C8F03C] mb-3.5">
-            Iskustva klijenata
+            Iskustva iz studija
           </p>
-          <h2 className="text-[28px] sm:text-[42px] lg:text-[46px] leading-[1.12] font-bold tracking-[-0.01em] mb-6 text-balance">
+          <h2 className="text-[28px] sm:text-[42px] lg:text-[46px] leading-[1.12] font-bold tracking-[-0.01em] mb-4 text-balance">
             Šta kažu ljudi koji treniraju kod nas
           </h2>
+          <p className="text-base sm:text-[18px] leading-[1.6] text-[#D6D9CC] max-w-[720px] mb-7">
+            Stvarna iskustva naših članica i video priče direktno iz studija u Novoj Pazovi.
+          </p>
           <p className="md:hidden text-[13px] text-[#B5B9AA] mb-3">
             Prevucite za još iskustava →
           </p>
 
+          {/* Detaljne priče članica sa prošlog sajta */}
           <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 no-scrollbar">
+            {CLIENT_STORIES.map((story) => (
+              <article
+                key={`${story.name}-${story.result}`}
+                className="flex-none w-[84%] sm:w-[46%] md:w-auto snap-start bg-[#16180F] border border-[#2E3128] rounded-[18px] p-6 sm:p-7 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#22251D]">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-full bg-[#0E0F0C] border border-[#2E3128] text-[#C8F03C] font-bold text-xs flex items-center justify-center shrink-0">
+                        {story.avatar}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-base font-bold text-[#F4F5EF] truncate">
+                          {story.name}
+                        </h3>
+                        <p className="text-xs text-[#B5B9AA] truncate">
+                          {story.city} · {story.tag}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-lg font-extrabold text-[#C8F03C] tabular-nums mb-2">
+                    {story.result}
+                  </div>
+                  <blockquote className="text-[15px] leading-[1.6] text-[#D6D9CC]">
+                    „{story.quote}”
+                  </blockquote>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Video snimci iz studija (Instagram Reels) */}
+          <div className="mt-12 sm:mt-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-[#C8F03C] mb-1.5">
+                  Video priče iz studija
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#F4F5EF]">
+                  Pogledajte utiske naših članica
+                </h3>
+              </div>
+              <p className="text-xs text-[#B5B9AA]">
+                Kliknite na video za prikaz izjave
+              </p>
+            </div>
+
+            <div className="flex md:grid md:grid-cols-3 lg:grid-cols-6 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 pb-3 md:pb-0 no-scrollbar">
+              {INSTAGRAM_REELS.map((reel) => (
+                <button
+                  key={reel.id}
+                  type="button"
+                  onClick={() => setActiveReel(reel)}
+                  className="group relative flex-none w-[58%] sm:w-[34%] md:w-auto snap-start aspect-[9/14] rounded-[18px] overflow-hidden border border-[#2E3128] hover:border-[#C8F03C] bg-[#16180F] text-left transition-colors cursor-pointer"
+                >
+                  {!imgErrors[reel.id] ? (
+                    <img
+                      src={reel.thumbnailUrl}
+                      alt={reel.title}
+                      referrerPolicy="no-referrer"
+                      onError={() => handleImageError(reel.id)}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#16180F] flex items-center justify-center p-4 text-center">
+                      <span className="text-xs font-semibold text-[#C8F03C]">{reel.title}</span>
+                    </div>
+                  )}
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-[#0E0F0C]/35 to-transparent" />
+
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="w-11 h-11 rounded-full bg-[#C8F03C] group-hover:bg-[#E2FF7A] text-[#0E0F0C] flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-0 inset-x-0 p-3.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C8F03C] block mb-1">
+                      {reel.category}
+                    </span>
+                    <p className="text-xs font-bold text-[#F4F5EF] leading-snug line-clamp-2">
+                      {reel.title}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Kratke izjave */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {CLIENT_QUOTES.map((item, idx) => (
               <figure
                 key={idx}
-                className="flex-none w-[82%] sm:w-[46%] md:w-auto snap-start bg-[#16180F] border border-[#2E3128] rounded-[18px] p-6 sm:p-7 flex flex-col justify-between"
+                className="bg-[#14160F] border border-[#22251D] rounded-[18px] p-5 flex flex-col justify-between gap-2"
               >
-                <blockquote className="text-lg leading-[1.5] font-medium text-[#F4F5EF] mb-3">
+                <blockquote className="text-[15px] leading-[1.5] font-medium text-[#F4F5EF]">
                   „{item.quote}”
                 </blockquote>
-                <figcaption className="text-sm text-[#B5B9AA]">{item.author}</figcaption>
+                <figcaption className="text-xs text-[#B5B9AA]">{item.author}</figcaption>
               </figure>
             ))}
           </div>
@@ -860,6 +967,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      <InstagramReelModal reel={activeReel} onClose={() => setActiveReel(null)} />
     </div>
   );
 };
