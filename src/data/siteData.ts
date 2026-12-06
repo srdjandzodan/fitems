@@ -1,357 +1,355 @@
-export interface ServiceItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  tag: string;
-  description: string;
-  duration: string;
-  benefits: string[];
-  forWho: string;
-  image?: string;
-}
-
-export const SERVICES: ServiceItem[] = [
-  {
-    id: 'ems-trening',
-    title: 'EMS Vođeni Trening',
-    subtitle: 'Maksimalna mišićna stimulacija u 30\u00A0minuta',
-    tag: '30\u00A0MINUTA · 1-NA-1',
-    image: 'https://64.media.tumblr.com/7069e0c06abed0c8c0a2143be18db975/6de5ed117d7b0ed3-63/s2048x3072/80c53ff40bb4ff137cee2c243f9ff17ee20a993d.jpg',
-    description: 'Vežbanje u specijalnim odelima sa elektrodama koje šalju kontrolisane impulse direktno u mišićna vlakna. Tokom 30\u00A0minuta aktivira se preko 90% muskulature istovremeno, bez opterećenja za zglobove i kičmu.',
-    duration: '30\u00A0min po terminu',
-    benefits: [
-      'Aktivacija dubokih mišićnih slojeva',
-      'Ubrzanje metabolizma i sagorevanje kalorija',
-      'Trener je 100% posvećen tebi tokom čitavog treninga',
-      'Idealno za zauzete ljude koji nemaju sate za klasičnu teretanu'
-    ],
-    forWho: 'Za žene i muškarce koji žele maksimalan efekat za minimalno vreme.'
-  },
-  {
-    id: 'vakum-sprava',
-    title: 'Vakum Sprava sa IR Svetlima',
-    subtitle: 'Napredna tehnologija za cirkulaciju i tonus',
-    tag: 'INFRACRVENA TEHNOLOGIJA',
-    image: 'https://64.media.tumblr.com/5677d53408918f07d4e93d302f5dbb3e/6de5ed117d7b0ed3-27/s2048x3072/ae385b6e1cab2f976ef431bda945fc28fa2ef42a.jpg',
-    description: 'Kombinacija blagog kardio pokreta u vakum kapsuli sa infracrvenim svetlima. Vakum stvara negativan pritisak koji drastično pojačava mikrocirkulaciju u kritičnim zonama (stomak, bokovi, butine), dok IR svetla zagrevaju tkivo i podstiču eliminaciju viška tečnosti.',
-    duration: '30\u00A0min po terminu',
-    benefits: [
-      'Topljenje upornih masnih naslaga',
-      'Efikasna limfna drenaža i smanjenje otoka',
-      'Poboljšanje elastičnosti kože',
-      'Manji osećaj težine u nogama'
-    ],
-    forWho: 'Za sve koji žele brzo oblikovanje figure i oslobađanje od zadržane vode.'
-  },
-  {
-    id: 'madero-roler',
-    title: 'Madero Roler Terapija',
-    subtitle: 'Mehanička masaža za relaksaciju i zatezanje',
-    tag: 'ANTICELULIT & OPORAVAK',
-    image: 'https://64.media.tumblr.com/a8003352326c3c01d244dccc74ced654/6de5ed117d7b0ed3-5e/s2048x3072/ef2517e1d45fa6ef6c8c29d5c7461f398dd721a9.jpg',
-    description: 'Specijalno dizajnirani anatomski drveni roleri koji podstiču cirkulaciju, razbijaju celulit i opuštaju zategnute mišiće nakon treninga. Telo dobija definisaniji izgled, a koža postaje primetno zategnuta i glatka.',
-    duration: '20–30\u00A0min',
-    benefits: [
-      'Ubrzano izbacivanje toksina kroz limfu',
-      'Prirodno peglanje i učvršćivanje kože',
-      'Smanjenje upale i relaksacija mišića',
-      'Savršen dodatak uz EMS i Vakum treninge'
-    ],
-    forWho: 'Za klijentkinje i klijente koji žele zategnutu kožu i ubrzan oporavak.'
-  },
-  {
-    id: 'ishrana-plan',
-    title: 'Plan Ishrane i Savetovanje',
-    subtitle: 'Održive navike prilagođene tvom tempu',
-    tag: 'INDIVIDUALNO',
-    description: 'Bez rigoroznih dijeta, bez keta i bez izgladnjivanja. Kreiramo jednostavne smernice i obroke koje lako uklapaš u porodični život, posao i svakodnevne obaveze.',
-    duration: 'Kontinuirano praćenje',
-    benefits: [
-      'Dostupne namirnice iz svake prodavnice',
-      'Brza priprema obroka (15-20 min)',
-      'Održivi rezultati bez jo-jo efekta',
-      'Direktna podrška trenera za sve nedoumice'
-    ],
-    forWho: 'Za svakoga ko želi zdrave promene bez stresa.'
-  }
+export const STUDIO_STATS = [
+  { value: '48+', label: 'recenzija klijenata' },
+  { value: '30 min', label: 'trening koji staje u dan' },
+  { value: 'max 2', label: 'osobe po terminu' },
+  { value: '7–14 dana', label: 'redovno merenje' },
 ];
 
-export const CLIENT_STORIES = [
-  {
-    name: 'Jovana',
-    city: 'Nova Pazova',
-    result: '−5 kg i −15 cm u struku',
-    quote: 'Za mesec dana — 5 kg manje i 15 cm u obimu struka. Zahvalna sam Vuku i Lazaru što su uvek bili tu za mene sa mojim radnim vremenom. Da nije bilo njihove podrške, teško bih ovo postigla.',
-    tag: 'EMS + Ishrana',
-    avatar: 'JO'
-  },
-  {
-    name: 'Milica',
-    city: 'Stara Pazova',
-    result: '−9 kg i osećaj lakoće',
-    quote: 'Izgubila sam 9 kg i obimi su se smanjili. Moj posao je vezan za sedenje — uz treninge na spravama izbacila sam tečnost koja se zadržavala u donjem delu tela. Preporuka za New Fitems!',
-    tag: 'Vakum + EMS',
-    avatar: 'MI'
-  },
-  {
-    name: 'Marija',
-    city: 'Nova Pazova',
-    result: 'Zategnuto telo za 1.5 mesec',
-    quote: 'Prezadovoljna sam treninzima i atmosferom. Nisam očekivala ovakve rezultate za samo mesec i po dana. Telo je zategnuto, kondicija bolja, mišići definisaniji. Vuk i Lazar su sjajan tim!',
-    tag: 'EMS + Madero',
-    avatar: 'MA'
-  },
-  {
-    name: 'Tamara',
-    city: 'Batajnica',
-    result: '3 meseca u kontinuitetu',
-    quote: 'Osećam se energičnije, manja nadutost, razliku primećujem i ja i okolina. Tri meseca bez preskočenog treninga — atmosfera u studiju je prijatna i trener je posvećen svakom vežbaču.',
-    tag: 'Kondicija & Energija',
-    avatar: 'TA'
-  },
-  {
-    name: 'Sandra',
-    city: 'Nova Pazova',
-    result: 'Sa 96.7 kg na 90 kg',
-    quote: 'Ja sam osoba koja nikad nije volela klasičnu teretanu — ali u ovom studiju mi je trening pravo uživanje. Sa 96.7 kg došli smo do 90 kg i nastavljamo dalje sa osmehom!',
-    tag: 'Transformacija',
-    avatar: 'SA'
-  },
-  {
-    name: 'Dragana',
-    city: 'Nova Pazova',
-    result: 'Čak do −16 cm u obimima',
-    quote: 'Veoma sam zadovoljna treninzima i rezultatima. Obim se smanjio čak do 16 cm na pojedinim delovima tela. Treneri su izuzetno komunikativni i posvećeni. Sve preporuke!',
-    tag: 'Madero + Vakum',
-    avatar: 'DR'
-  }
+export const PAIN_POINTS = [
+  'Posao, deca, smene. Nema vremena za sat i po u teretani.',
+  'Stomak i obimi koji ne reaguju na brojanje kalorija.',
+  'Strah od teretane i toga da ne znate šta radite.',
+  'Vaga stoji, a ne znate da li uopšte napredujete.',
 ];
 
-export interface BlackFridayStep {
-  step: string;
-  id: string;
-  title: string;
-  duration: string;
-  subtitle: string;
-  description: string;
-  visualNote: string;
-  image: string;
-}
+export const PHILOSOPHY_PILLARS = [
+  {
+    title: 'Telo',
+    description: 'Jači mišići, zategnutije telo, manji obimi. Merimo centimetre i snagu.',
+  },
+  {
+    title: 'Navike',
+    description: 'Ishrana bez gladovanja, koja se uklapa u porodicu, slave i praznike.',
+  },
+  {
+    title: 'Glava',
+    description: 'Kad vidite napredak na papiru, prestajete da odustajete.',
+  },
+];
 
-export const BLACK_FRIDAY_STEPS: BlackFridayStep[] = [
+export const NF_METHOD_STEPS = [
   {
     step: '01',
-    id: 'vakum-trening',
-    title: 'Vakuum trening',
-    duration: '30 minuta',
-    subtitle: 'Hod u vakuum kapsuli · Infracrvena svetla',
-    description:
-      'Lagan hod u vakuum kapsuli uz infracrvena svetla. Tempo je prilagođen tebi, bez trčanja i bez iscrpljivanja.',
-    visualNote: 'Donji deo tela je u zatvorenoj kapsuli na traci za lagani hod dok IR svetla zagrevaju kritične zone.',
-    image:
-      'https://64.media.tumblr.com/5677d53408918f07d4e93d302f5dbb3e/6de5ed117d7b0ed3-27/s2048x3072/ae385b6e1cab2f976ef431bda945fc28fa2ef42a.jpg',
+    title: 'Procena',
+    description: 'Razgovor, upitnik, merenje obima i težine i prvi probni trening.',
   },
   {
     step: '02',
-    id: 'madero-roller',
-    title: 'Madero roller',
-    duration: '15 minuta',
-    subtitle: 'Mehanička masaža drvenim valjcima',
-    description:
-      'Masaža roller aparatom koja opušta telo i doprinosi glađem izgledu kože.',
-    visualNote: 'Rotirajući anatomski drveni roleri prelaze preko nogu, bokova i stomaka uz prijatan oporavak.',
-    image:
-      'https://64.media.tumblr.com/a8003352326c3c01d244dccc74ced654/6de5ed117d7b0ed3-5e/s2048x3072/ef2517e1d45fa6ef6c8c29d5c7461f398dd721a9.jpg',
+    title: 'Plan',
+    description: 'Individualni program treninga snage, menjan na oko 6 nedelja, i plan ishrane po vašem ukusu.',
   },
   {
     step: '03',
-    id: 'ems-tretman',
-    title: 'EMS tretman',
-    duration: '30 minuta',
-    subtitle: 'Ležiš dok aparat pokreće tvoje mišiće',
-    description:
-      'Ti ležiš, a aparat pokreće tvoje mišiće. Biraš zonu na kojoj želiš da radiš: stomak, zadnjicu ili butine.',
-    visualNote: 'Udobno ležiš dok kontrolisani bioelektrični impulsi ciljano kontrahuju izabranu grupu mišića.',
-    image:
-      'https://64.media.tumblr.com/7069e0c06abed0c8c0a2143be18db975/6de5ed117d7b0ed3-63/s2048x3072/80c53ff40bb4ff137cee2c243f9ff17ee20a993d.jpg',
+    title: 'Alati',
+    description: 'Vakum, EMS i roler dodajemo tamo gde vama pomažu.',
+  },
+  {
+    step: '04',
+    title: 'Merenje i korekcije',
+    description: 'Na 7–14 dana redovno merenje, a plan menjamo dok ne radi za vas.',
   },
 ];
 
-export const BLACK_FRIDAY_FAQ = [
+export interface TransformationTool {
+  id: string;
+  tag: 'OSNOVA' | 'ALAT';
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  objectPosition: string;
+}
+
+export const TRANSFORMATION_TOOLS: TransformationTool[] = [
   {
-    question: 'Da li je Black Friday cena trajna?',
-    answer:
-      'Ne. 11.900 din važi samo dok traje akcija do 30. novembra. Posle toga paket se vraća na redovnu cenu od 14.000 din.',
+    id: 'trening-snage',
+    tag: 'OSNOVA',
+    title: 'Trening snage',
+    description: 'Rad sa trenerom, najviše 2 osobe po terminu. Gradi mišiće, oblik i čvrstinu koja ostaje.',
+    image: '/images/alat-trening-snage.jpg',
+    imageAlt: 'Šipka i tegovi u teretani New Fitems',
+    objectPosition: '60% 50%',
   },
   {
-    question: 'Nikad nisam trenirala. Da li je ovo za mene?',
-    answer:
-      'Da. Ne treba ti nikakvo predznanje ni kondicija, jer program prilagođavamo tvom nivou i trener je uz tebe sve vreme.',
+    id: 'vodjena-ishrana',
+    tag: 'OSNOVA',
+    title: 'Vođena ishrana',
+    description: 'Plan od 2 dana koja se rotiraju, nedeljne izmene i merenja. Bez gladovanja.',
+    image: '/images/alat-vodjena-ishrana.jpg',
+    imageAlt: 'Zdrave namirnice: jaja, pirinač, povrće, voće i jogurt',
+    objectPosition: '50% 50%',
   },
   {
-    question: 'Da li EMS tretman boli?',
-    answer:
-      'Ne. Osećaš jake kontrakcije mišića, a intenzitet podešavamo zajedno sa tobom. Narednog dana možeš da osetiš blagu upalu mišića, kao posle dobrog treninga.',
+    id: 'vakum-trake',
+    tag: 'ALAT',
+    title: 'Vakum trake',
+    description: 'Kardio od 30 minuta u kapsuli sa infracrvenim grejanjem. Pomaže kod natečenosti i obima.',
+    image: '/images/alat-vakum-trake.jpg',
+    imageAlt: 'Klijentkinja na vakum traci sa infracrvenim grejanjem',
+    objectPosition: '50% 45%',
   },
   {
-    question: 'Do kada traje akcija?',
-    answer:
-      'Akcija traje do 30. novembra. Što se ranije prijaviš, lakše biraš termin koji ti odgovara.',
+    id: 'ems-trening',
+    tag: 'ALAT',
+    title: 'EMS trening',
+    description: '30 minuta vežbi sa trenerom u odelu za elektrostimulaciju. Intenzivno, bez opterećenja zglobova.',
+    image: '/images/alat-ems-trening.jpg',
+    imageAlt: 'EMS trening sa bučicom, trener podešava intenzitet na tabletu',
+    objectPosition: '40% 40%',
   },
   {
-    question: 'Šta da ponesem?',
-    answer:
-      'Udobnu odeću za vežbanje, patike i flašicu vode. Sve ostalo je spremno.',
+    id: 'ems-sculpt',
+    tag: 'ALAT',
+    title: 'EMS Sculpt',
+    description: 'Ležeći tretman od 30 minuta za stomak, zadnjicu ili butine. Dopuna treningu.',
+    image: '/images/alat-ems-sculpt.jpg',
+    imageAlt: 'EMS Sculpt tretman na stomaku',
+    objectPosition: '50% 50%',
   },
   {
-    question: 'Da li je tretman za svakoga?',
-    answer:
-      'EMS tretman se ne radi u trudnoći i kod osoba sa pejsmejkerom ili metalnim implantima. Ako nisi sigurna, slobodno nas pitaj kad te pozovemo.',
-  },
-  {
-    question: 'Šta se dešava kad pošaljem prijavu?',
-    answer:
-      'Pozovemo te u roku od 24 sata, upoznamo se, odgovorimo na sva pitanja i zajedno izaberemo termine.',
+    id: 'madero-roler',
+    tag: 'ALAT',
+    title: 'Madero roler',
+    description: '15 minuta anticelulit masaže posle vakum treninga, uključeno u cenu.',
+    image: '/images/alat-madero-roler.jpg',
+    imageAlt: 'Dve klijentkinje na madero rolerima',
+    objectPosition: '50% 50%',
   },
 ];
 
-export const DEFAULT_BOOKING_SERVICE = '3u1 Paket (Black Friday · 11.900 din)';
+export interface ProgramPackage {
+  id: string;
+  name: string;
+  subtitle: string;
+  price?: string;
+  period?: string;
+  badge?: string;
+  description?: string;
+  features?: string[];
+  ctaLabel: string;
+  highlighted?: boolean;
+  isWaitlist?: boolean;
+  serviceValue: string;
+}
+
+export const PROGRAMS: ProgramPackage[] = [
+  {
+    id: 'start',
+    name: 'Start',
+    subtitle: 'Za početnike i povratak posle pauze',
+    price: '12.000',
+    period: 'din / 30 dana',
+    features: [
+      '12 vakum treninga (3× nedeljno)',
+      'Madero roler posle svakog',
+      'Početno merenje',
+    ],
+    ctaLabel: 'Prijavi se',
+    serviceValue: 'Program Start (12.000 din / 30 dana)',
+  },
+  {
+    id: 'transformacija',
+    name: 'Transformacija',
+    badge: 'NAJČEŠĆI IZBOR',
+    subtitle: 'Snaga + kondicija, preporuka za sve',
+    price: '14.000',
+    period: 'din / 30 dana',
+    features: [
+      '8 treninga snage sa trenerom',
+      '4 vakum treninga + roler',
+      'Individualni program',
+      'Merenje napretka',
+    ],
+    ctaLabel: 'Prijavi se',
+    highlighted: true,
+    serviceValue: 'Program Transformacija (14.000 din / 30 dana)',
+  },
+  {
+    id: 'transformacija-plus',
+    name: 'Transformacija+',
+    subtitle: 'Kompletan sistem za najbrže rezultate',
+    price: '20.000',
+    period: 'din / 30 dana',
+    features: [
+      'Sve iz Transformacije',
+      'Vođena ishrana, nedeljne izmene',
+      'Na 7–14 dana redovno merenje',
+      'Podrška porukama',
+    ],
+    ctaLabel: 'Prijavi se',
+    serviceValue: 'Program Transformacija+ (20.000 din / 30 dana)',
+  },
+  {
+    id: 'online',
+    name: 'Online',
+    badge: 'uskoro',
+    subtitle: 'Niste iz Nove Pazove?',
+    description: 'Isti sistem treninga i ishrane, uz video bazu vežbi i podršku porukama.',
+    ctaLabel: 'Lista čekanja',
+    isWaitlist: true,
+    serviceValue: 'Online program – lista čekanja',
+  },
+];
+
+export const CLIENT_RESULTS = [
+  {
+    name: 'Jasmina',
+    initials: 'JA',
+    metric: '−11 cm · −6 kg',
+    timeframe: 'Prvi mesec',
+    protocol: 'Trening snage + vakum 3× nedeljno',
+    description: '−11 cm u prvom mesecu, uz trening snage i vakum 3× nedeljno. Bolja energija i san.',
+  },
+  {
+    name: 'Milica',
+    initials: 'MI',
+    metric: '−11 cm',
+    timeframe: 'Manje od 2 meseca',
+    protocol: 'Vođena ishrana + trening',
+    description: 'Za manje od 2 meseca, iako je usred plana spremala slavu.',
+  },
+  {
+    name: 'Jovan',
+    initials: 'JO',
+    metric: '−7 kg · −7 cm',
+    timeframe: 'Nedeljno praćenje',
+    protocol: 'Trening snage + vođena ishrana',
+    description: 'Trening snage i vođena ishrana, sa nedeljnim merenjem i korekcijama.',
+  },
+  {
+    name: 'Nemanja',
+    initials: 'NE',
+    metric: '−5 cm struk',
+    timeframe: 'Prve nedelje bez dijete',
+    protocol: 'Trening snage + korekcija navika',
+    description: 'Vaga stoji prve 2 nedelje, struk ne. Zadržao je snagu, bez gladovanja.',
+  },
+];
+
+export const CLIENT_QUOTES = [
+  {
+    quote: 'Mesto gde ulaziš bez straha, stida.',
+    author: 'Google recenzija · nikad pre nije trenirala',
+  },
+  {
+    quote: 'Konačno studio gde se trenira.',
+    author: 'Jelena',
+  },
+  {
+    quote: 'Pored njih ne može da se odustane.',
+    author: 'Maja',
+  },
+  {
+    quote: 'Treninzi kratki, a efektni.',
+    author: 'Google recenzija',
+  },
+  {
+    quote: 'Sa Vukom nema zezanja.',
+    author: 'Jelena · ne voli klasičnu teretanu',
+  },
+  {
+    quote: 'Prija za telo i za glavu.',
+    author: 'Jelena · vakum trening',
+  },
+];
+
+export const TEAM_MEMBERS = [
+  {
+    name: 'Vuk Đorić',
+    role: 'Vlasnik i glavni trener',
+    image: '/images/tim-vuk.jpg',
+    bio: 'Personalni fitnes trener (FSFV). Završio jednogodišnje školovanje na Eternal Fit Akademiji 2.0. Lično vodi programe treninga i ishrane.',
+  },
+  {
+    name: 'Lazar',
+    role: 'Trener',
+    image: '/images/tim-lazar.jpg',
+    bio: 'Personalni fitnes trener, završio Konzulat akademiju za ličnog trenera. Amaterski MMA borac.',
+  },
+];
+
+export const STUDIO_FEATURES = [
+  'Najviše 2 osobe po terminu u teretani',
+  '4 privatne svlačionice, tuš i fen',
+  'Zakazivanje preko aplikacije',
+  'Zamrzavanje paketa do 7 dana kod bolesti',
+  'Parking ispred studija i kod Disa preko puta',
+];
+
+export const STUDIO_FAQ = [
+  {
+    question: 'Nikad nisam trenirao/la. Da li je ovo za mene?',
+    answer: 'Jeste. Većina klijenata kreće od nule. Prvi trening je opušten: 2–3 vežbe i procena, bez pritiska.',
+  },
+  {
+    question: 'Da li vakum topi salo?',
+    answer: 'Ne sam. Pomaže kod natečenosti, cirkulacije i obima, a mast se gubi kroz ishranu i trening. Zato je alat u sistemu.',
+  },
+  {
+    question: 'Koliko često treba da dolazim?',
+    answer: 'Preporuka je 3–4 puta nedeljno, minimum 2. Bolje doći i odraditi 20% nego ne doći.',
+  },
+  {
+    question: 'Kada ću videti rezultate?',
+    answer: 'Na 7–14 dana redovno merenje, pa napredak vidite crno na belo. Centimetri se često pomere pre vage.',
+  },
+  {
+    question: 'Moram li da se odreknem hrane koju volim?',
+    answer: 'Ne. Plan pravimo od namirnica koje volite i uklapamo ga u porodicu, slave i praznike.',
+  },
+  {
+    question: 'Ima li ograničenja za vakum?',
+    answer: 'Nije za trudnice i osobe sa problemima sa venama i kapilarima. To proveravamo na konsultaciji.',
+  },
+];
+
+export const GOAL_OPTIONS = [
+  'Zategnuto telo',
+  'Manji obimi',
+  'Snaga i forma',
+  'Telo posle trudnoće',
+  'Zdravije navike',
+];
+
+export const DEFAULT_BOOKING_SERVICE = 'Besplatna konsultacija';
 
 export const BOOKING_SERVICE_OPTIONS = [
   {
-    value: '3u1 Paket (Black Friday · 11.900 din)',
-    label: '3u1 Paket — Black Friday (11.900 din / mesečno)',
+    value: 'Besplatna konsultacija',
+    label: 'Besplatna konsultacija, merenje i probni trening',
   },
   {
-    value: 'Vakuum trening · 30 min',
-    label: 'Vakuum trening (30 min)',
+    value: 'Program Start (12.000 din / 30 dana)',
+    label: 'Start (12.000 din / 30 dana)',
   },
   {
-    value: 'Madero roller · 15 min',
-    label: 'Madero roller masaža (15 min)',
+    value: 'Program Transformacija (14.000 din / 30 dana)',
+    label: 'Transformacija (14.000 din / 30 dana)',
   },
   {
-    value: 'EMS tretman · 30 min',
-    label: 'EMS tretman (30 min, zona po izboru)',
+    value: 'Program Transformacija+ (20.000 din / 30 dana)',
+    label: 'Transformacija+ (20.000 din / 30 dana)',
   },
   {
-    value: 'Uvodne konsultacije',
-    label: 'Uvodne konsultacije i upoznavanje sa studijom',
+    value: 'Online program – lista čekanja',
+    label: 'Online program (lista čekanja)',
   },
-];
-
-export const PRICING_PACKAGES = [
-  {
-    id: '3u1-black-friday',
-    name: '3u1 paket',
-    badge: 'BLACK FRIDAY −15%',
-    regularPrice: '14.000',
-    price: '11.900',
-    savings: '2.100 din',
-    currency: 'din',
-    period: 'mesečno (8 dolazaka mesečno)',
-    deadlineNote: 'Akcija traje do 30. novembra.',
-    description:
-      'Vakuum trening, madero roller i EMS tretman u jednom dolasku od 75 minuta, dva puta nedeljno — sa trenerom uz tebe sve vreme.',
-    features: [
-      'Vakuum trening · 30 min',
-      'Madero roller · 15 min',
-      'EMS tretman · 30 min, zona po izboru',
-      '2 dolaska nedeljno (8 dolazaka mesečno)',
-      'Trener uz tebe tokom celog dolaska',
-    ],
-    popular: true,
-  },
-];
-
-export interface InstagramReel {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-  thumbnailUrl: string;
-  reelUrl: string;
-  embedUrl: string;
-}
-
-export const INSTAGRAM_REELS: InstagramReel[] = [
-  {
-    id: 'DcjJEo5MyVZ',
-    title: 'Maja se uz EMS trening oblikovala i zategla',
-    category: 'Rezultati',
-    description: 'Transformacija i oblikovanje tela uz redovan EMS trening i posvećenost.',
-    thumbnailUrl: 'https://64.media.tumblr.com/6e27de2f07b37cfe011d325154049224/dba7d392ad2d996a-9e/s640x960/e642b6c2d8a891033edd20a4e84ef4d2d8f56c6d.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DcjJEo5MyVZ/',
-    embedUrl: 'https://www.instagram.com/reel/DcjJEo5MyVZ/embed/'
-  },
-  {
-    id: 'DMfndpJtsF4',
-    title: 'Ovo sam ja danas!',
-    category: 'Rezultati',
-    description: 'Vidljiva promena, nova energija i ponos na postignute rezultate.',
-    thumbnailUrl: 'https://64.media.tumblr.com/532ced768cb51e5b3f8288d340421bda/dba7d392ad2d996a-bc/s640x960/3a9dcabee27eeada1fdf8cf3a33fcad740b9e723.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DMfndpJtsF4/',
-    embedUrl: 'https://www.instagram.com/reel/DMfndpJtsF4/embed/'
-  },
-  {
-    id: 'DZaUtZwsrFk',
-    title: 'Izgubila sam 7 kilograma!',
-    category: 'Rezultati',
-    description: 'Konkretan gubitak 7 kg uz 30-minutne vođene treninge i plan ishrane.',
-    thumbnailUrl: 'https://64.media.tumblr.com/f2b59aac60b99375b9ea9b8cc001f002/dba7d392ad2d996a-e9/s640x960/a42a6286ab9b2f42dd229a0e0eaeacccfda1e52d.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DZaUtZwsrFk/',
-    embedUrl: 'https://www.instagram.com/reel/DZaUtZwsrFk/embed/'
-  },
-  {
-    id: 'DYAPfADM3c1',
-    title: 'Od kad sam krenula osećam se mnogo bolje',
-    category: 'Rezultati',
-    description: 'Više energije u toku dana, manje napetosti u leđima i osećaj lakoće.',
-    thumbnailUrl: 'https://64.media.tumblr.com/36d6a6223d04a385c144183f667a1e47/dba7d392ad2d996a-00/s640x960/0bd19537ca4b58f7385c622efb5c180e85ba236d.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DYAPfADM3c1/',
-    embedUrl: 'https://www.instagram.com/reel/DYAPfADM3c1/embed/'
-  },
-  {
-    id: 'DTx1kDcDJvO',
-    title: 'Smršala sam 5kg uz 2 sata nedeljno',
-    category: 'Rezultati',
-    description: 'Maksimalna efikasnost za zauzete dame koje imaju samo 2 sata nedeljno.',
-    thumbnailUrl: 'https://64.media.tumblr.com/21a54cc581b6a2b3c0d021484b8c2cd7/dba7d392ad2d996a-61/s640x960/b1436df5533de2de12dfc89eec539e0024748f05.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DTx1kDcDJvO/',
-    embedUrl: 'https://www.instagram.com/reel/DTx1kDcDJvO/embed/'
-  },
-  {
-    id: 'DXmrViGDBgD',
-    title: 'Kratka poruka za sve mame',
-    category: 'Rezultati',
-    description: 'Iskrena poruka podrške za sve mame koje žele da povrate svoju formu.',
-    thumbnailUrl: 'https://64.media.tumblr.com/b5af191c2b25b434b60ad04f368e40c6/dba7d392ad2d996a-ec/s640x960/a068a0ff139ad0e2736c00085ff327ba3daa1948.pnj',
-    reelUrl: 'https://www.instagram.com/reel/DXmrViGDBgD/',
-    embedUrl: 'https://www.instagram.com/reel/DXmrViGDBgD/embed/'
-  }
-];
-
-export const INSTAGRAM_HIGHLIGHTS = [
-  { title: 'Trening', label: 'Kako izgleda EMS', color: '#CFF3CF' },
-  { title: 'Iskustva', label: 'Stvarni rezultati', color: '#FAF3EB' },
-  { title: 'Usluge', label: 'Sprave & oprema', color: '#838487' },
-  { title: 'Saveti', label: 'Hidratacija & ishrana', color: '#CFF3CF' },
-  { title: 'Studio', label: 'Ambijent', color: '#FAF3EB' }
 ];
 
 export const CONTACT_INFO = {
-  phone: "+381692707889",
-  phoneDisplay: "+381 69 270 7889",
-  phoneIntl: "+381692707889",
-  email: "newfitems.oxybaric@gmail.com",
-  address: "Kralja Petra I Karađorđevića 87, Nova Pazova",
-  mapsUrl: "https://maps.app.goo.gl/NTVj2zU3F6yqZHwq7",
-  instagramUrl: "https://www.instagram.com/newfitems.novapazova/",
-  facebookUrl: "https://www.facebook.com/newfitemsstudio/?locale=sr_RS",
-  tiktokUrl: "https://www.tiktok.com/@new.fitems",
+  phone: '+381692707889',
+  phoneDisplay: '069 270 7889',
+  phoneIntl: '+381 69 270 7889',
+  email: 'newfitems.oxybaric@gmail.com',
+  address: 'Kralja Petra I Karađorđevića 87, Nova Pazova',
+  addressNote: 'Preko puta Dis marketa, u zgradi Admiral Bet kladionice, ispred autobuske stanice',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kralja+Petra+I+Kara%C4%91or%C4%91evi%C4%87a+87+Nova+Pazova',
+  instagramUrl: 'https://www.instagram.com/newfitems.novapazova/',
+  facebookUrl: 'https://www.facebook.com/newfitemsstudio/?locale=sr_RS',
+  tiktokUrl: 'https://www.tiktok.com/@new.fitems',
+  parking: 'Ispred studija i besplatno kod Disa preko puta do 21h',
   workingHours: {
-    weekdays: "Radnim danima: 08:00 – 12:00 i 16:00 – 21:00",
-    saturday: "Subotom: 08:00 – 12:00",
-    sunday: "Nedelja: neradna",
+    weekdays: 'Pon–Pet 7:30–12 i 16–20',
+    saturdaySunday: 'Subota 8–12 · Nedelja ne radimo',
   },
 };

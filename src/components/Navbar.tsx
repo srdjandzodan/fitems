@@ -1,146 +1,113 @@
-import React from 'react';
-import { Menu, Calendar, Phone } from 'lucide-react';
-import { CONTACT_INFO } from '../data/siteData';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
-  activePage: string;
-  onNavigate: (page: string) => void;
-  onOpenBooking: () => void;
-  onOpenMenu: () => void;
+  onScrollToSection: (sectionId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  activePage,
-  onNavigate,
-  onOpenBooking,
-  onOpenMenu,
-}) => {
-  const pages = [
-    { id: 'home', label: 'Početna', path: '/' },
-    { id: 'concept', label: 'Brend Koncept', path: '/koncept' },
-    { id: 'stories', label: 'Iskustva', path: '/iskustva' },
-    { id: 'pricing', label: 'Cenovnik', path: '/cenovnik' },
-    { id: 'contact', label: 'Lokacija', path: '/kontakt' },
-  ];
+const DESKTOP_LINKS = [
+  { id: 'metod', label: 'Metod' },
+  { id: 'alati', label: 'Alati' },
+  { id: 'programi', label: 'Programi' },
+  { id: 'rezultati', label: 'Rezultati' },
+  { id: 'tim', label: 'Tim' },
+  { id: 'kontakt', label: 'Kontakt' },
+];
 
-  const isConcept = activePage === 'concept';
+const MOBILE_LINKS = [
+  { id: 'programi', label: 'Programi i cene' },
+  { id: 'alati', label: 'Alati' },
+  { id: 'rezultati', label: 'Rezultati' },
+  { id: 'tim', label: 'Tim' },
+  { id: 'kontakt', label: 'Kontakt i lokacija' },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ onScrollToSection }) => {
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setIsMobileOpen(false);
+    onScrollToSection(id);
+  };
 
   return (
-    <header
-      className={`transition-colors duration-300 ${
-        isConcept
-          ? 'max-md:absolute max-md:top-0 max-md:left-0 max-md:right-0 max-md:bg-transparent max-md:border-none max-md:shadow-none max-md:backdrop-blur-none sticky top-0 z-30 md:bg-stone-950/90 md:backdrop-blur-md md:border-b md:border-white/10 text-white'
-          : 'sticky top-0 z-30 bg-[#FAF3EB]/90 backdrop-blur-md border-b border-stone-300/60 text-stone-900'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        
-        {/* Brand / Logo */}
-        <div className="flex items-center gap-4">
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('home');
-            }}
-            title="NEW FITEMS Početna"
-            className="flex items-center gap-3 text-left group cursor-pointer"
-          >
-            <img
-              src="/assets/aistudio/download_03664904.png"
-              alt="NEW FITEMS EMS Trening Studio Nova Pazova Logo"
-              width="140"
-              height="40"
-              className="h-8 sm:h-10 w-auto object-contain transition-transform group-hover:scale-105"
-            />
-            <div
-              className={`hidden lg:flex flex-col border-l pl-3 transition-colors ${
-                isConcept ? 'border-white/20' : 'border-stone-300'
-              }`}
-            >
-              <span
-                className={`font-['Montserrat'] font-extrabold tracking-wider text-xs uppercase leading-tight ${
-                  isConcept ? 'text-white' : 'text-stone-900'
-                }`}
-              >
-                Nova Pazova
-              </span>
-              <span
-                className={`font-['Caveat'] text-sm leading-tight ${
-                  isConcept ? 'text-[#c4e117]' : 'text-[#838487]'
-                }`}
-              >
-                savremeni EMS studio
-              </span>
-            </div>
-          </a>
-        </div>
-
-        {/* Desktop Page Switcher Nav */}
-        <nav
-          aria-label="Glavna navigacija"
-          className={`hidden md:flex items-center gap-1 lg:gap-2 p-1.5 rounded-full border transition-colors ${
-            isConcept
-              ? 'bg-stone-900/80 border-white/15'
-              : 'bg-stone-200/50 border-stone-300/50'
-          }`}
+    <header className="sticky top-0 z-50 bg-[#0E0F0C]/95 backdrop-blur-md border-b border-[#22251D]">
+      <div className="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Brand Zone */}
+        <a
+          href="#top"
+          onClick={(e) => handleLinkClick(e, 'top')}
+          aria-label="New Fitems početna"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8F03C] rounded-lg"
         >
-          {pages.map((p) => {
-            const isActive = activePage === p.id;
-            return (
-              <a
-                key={p.id}
-                href={p.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(p.id);
-                }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                  isActive
-                    ? isConcept
-                      ? 'bg-[#c4e117] text-black shadow-xs font-bold'
-                      : 'bg-[#000000] text-[#CFF3CF] shadow-xs'
-                    : isConcept
-                      ? 'text-stone-300 hover:text-white hover:bg-white/10'
-                      : 'text-stone-700 hover:text-black hover:bg-white/60'
-                }`}
-              >
-                {p.label}
-              </a>
-            );
-          })}
+          <img
+            src="/images/logo-beli.png"
+            alt="New Fitems"
+            referrerPolicy="no-referrer"
+            className="h-9 sm:h-10 w-auto block shrink-0"
+          />
+        </a>
+
+        {/* Navigation Links (Desktop) */}
+        <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-[15px] font-medium" aria-label="Glavni meni">
+          {DESKTOP_LINKS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleLinkClick(e, item.id)}
+              className="text-[#D6D9CC] hover:text-[#C8F03C] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8F03C] rounded"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Right CTA + Full Screen Menu Trigger */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onOpenBooking}
-            className={`hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-xs cursor-pointer group ${
-              isConcept
-                ? 'bg-[#c4e117] hover:bg-[#b0cb13] text-black shadow-[0_0_15px_rgba(196,225,23,0.3)] font-bold'
-                : 'bg-[#000000] hover:bg-stone-900 text-[#CFF3CF]'
-            }`}
+        {/* Primary CTA & Mobile Hamburger */}
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="#prijava"
+            onClick={(e) => handleLinkClick(e, 'prijava')}
+            className="hidden md:inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#C8F03C] hover:bg-[#E2FF7A] text-[#0E0F0C] font-bold text-[15px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8F03C]"
           >
-            <Calendar className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-            <span>Probni trening</span>
-          </button>
+            Zakaži besplatno
+          </a>
 
-          {/* Cool Animated Menu Trigger Button */}
           <button
-            onClick={onOpenMenu}
-            className={`flex items-center gap-2 px-3.5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-xs border ${
-              isConcept
-                ? 'bg-white/15 hover:bg-white/25 text-white border-white/20'
-                : 'bg-[#CFF3CF] text-black hover:bg-[#bbf0bb] border-stone-300/40'
-            }`}
-            aria-label="Otvori navigacioni meni"
+            type="button"
+            id="burger"
+            aria-controls="mobile-nav"
+            aria-label={isMobileOpen ? 'Zatvori meni' : 'Otvori meni'}
+            aria-expanded={isMobileOpen}
+            onClick={() => setIsMobileOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border-[1.5px] border-[#3A3D33] text-[#F4F5EF] hover:border-[#C8F03C] transition-colors cursor-pointer"
           >
-            <span className="hidden sm:inline">Meni</span>
-            <Menu className="w-4 h-4" />
+            {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-
       </div>
+
+      {/* Mobile Drawer */}
+      {isMobileOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobilni meni"
+          className="md:hidden flex flex-col px-6 pb-4 pt-1 border-t border-[#22251D] bg-[#0E0F0C]"
+        >
+          {MOBILE_LINKS.map((item, idx) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => handleLinkClick(e, item.id)}
+              className={`text-[#F4F5EF] hover:text-[#C8F03C] text-[17px] font-medium py-3.5 transition-colors ${
+                idx < MOBILE_LINKS.length - 1 ? 'border-b border-[#22251D]' : ''
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 };

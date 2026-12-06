@@ -1,6 +1,5 @@
 /**
- * SEO & Structured Data Configuration for NEW FITEMS Studio
- * Manages per-page meta tags, canonical links, OpenGraph, Twitter Cards, and Schema.org JSON-LD
+ * SEO & Structured Data Configuration for New Fitems Studio
  */
 
 export type PageId = 'home' | 'concept' | 'services' | 'stories' | 'pricing' | 'contact';
@@ -16,194 +15,49 @@ export interface PageSEO {
 
 export const BASE_URL = 'https://newfitems.com';
 
-export const PAGE_SEO_DATA: Record<PageId, PageSEO> = {
-  home: {
-    path: '/',
-    title: 'NEW FITEMS · Black Friday 3u1 Paket −15% | Nova Pazova',
-    description: 'Black Friday ponuda: 3u1 paket (vakuum trening 30 min, madero roller 15 min i EMS tretman 30 min) za 11.900 din mesečno umesto 14.000 din. Samo do 30. novembra.',
-    keywords: 'Black Friday fitness Nova Pazova, 3u1 paket New Fitems, vakuum trening, madero roller, EMS tretman Nova Pazova, Stara Pazova, Batajnica, 75 minuta trening',
-    ogImage: `${BASE_URL}/assets/hero_blend_image.jpg`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${BASE_URL}/#webpage`,
-      url: `${BASE_URL}/`,
-      name: 'NEW FITEMS · Black Friday 3u1 Paket Nova Pazova',
-      description: 'Tvojih 75 minuta. Dva puta nedeljno. 3u1 paket: vakuum trening, madero roller i EMS tretman u jednom dolasku.',
-      inLanguage: 'sr',
-      isPartOf: {
-        '@type': 'WebSite',
-        '@id': `${BASE_URL}/#website`,
-        url: `${BASE_URL}/`,
-        name: 'NEW FITEMS EMS Studio',
-      },
-    },
-  },
-  concept: {
-    path: '/koncept',
-    title: 'Brend Koncept & EMS Tehnologija · NEW FITEMS Nova Pazova',
-    description: 'Kako radi EMS trening tehnologija? 30 minuta vođenog treninga aktivira preko 90% mišićnih vlakana bez opterećenja zglobova i kičme. Upoznaj naš koncept.',
-    keywords: 'EMS tehnologija, kako radi EMS, aktivacija mišića 30 minuta, trening bez zglobnog opterećenja, koncept New Fitems Nova Pazova, treneri Vuk i Lazar',
-    ogImage: `${BASE_URL}/assets/hero_blend_image.jpg`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      '@id': `${BASE_URL}/koncept#about`,
-      url: `${BASE_URL}/koncept`,
-      name: 'Brend Koncept i Tehnologija - New Fitems',
-      description: 'Fitnes program za žene i muškarce koji cene svoje vreme. 30 minuta vođenog treninga na naprednim EMS i vakum spravama.',
-      mainEntity: {
-        '@type': 'SportsClub',
-        name: 'NEW FITEMS',
-        address: 'Kralja Petra I Karađorđevića 87, Nova Pazova',
-      },
-    },
-  },
-  services: {
-    path: '/usluge',
-    title: 'Usluge i Sprave · EMS Vođeni Trening, Vakum IR & Madero Roler | NEW FITEMS',
-    description: 'Pregled svih sprava i tretmana: EMS individualni trening (30 min), Vakum kapsula sa infracrvenim svetlima za topljenje masti i Madero roler masaža.',
-    keywords: 'EMS odelo trening, vakum kapsula infracrvena, madero roler celulit, tretmani tela Nova Pazova, limfna drenaza, zatezanje koze, mrsavljenje stomak',
-    ogImage: 'https://64.media.tumblr.com/7069e0c06abed0c8c0a2143be18db975/6de5ed117d7b0ed3-63/s2048x3072/80c53ff40bb4ff137cee2c243f9ff17ee20a993d.jpg',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      '@id': `${BASE_URL}/usluge#services`,
-      url: `${BASE_URL}/usluge`,
-      name: 'Usluge i Sprave u New Fitems Studiju',
-      itemListElement: [
-        {
-          '@type': 'Service',
-          position: 1,
-          name: 'EMS Vođeni Trening',
-          description: 'Aktivacija preko 90% muskulature u samo 30 minuta uz personalnog trenera.',
-          provider: { '@type': 'SportsActivityLocation', name: 'NEW FITEMS' },
-        },
-        {
-          '@type': 'Service',
-          position: 2,
-          name: 'Vakum Sprava sa IR Svetlima',
-          description: 'Topljenje upornih masnih naslaga, eliminacija zadržane vode i ubrzanje mikrocirkulacije.',
-          provider: { '@type': 'SportsActivityLocation', name: 'NEW FITEMS' },
-        },
-        {
-          '@type': 'Service',
-          position: 3,
-          name: 'Madero Roler Terapija',
-          description: 'Mehanička anticelulit masaža i limfna drenaža za zatezanje kože i relaksaciju.',
-          provider: { '@type': 'SportsActivityLocation', name: 'NEW FITEMS' },
-        },
-        {
-          '@type': 'Service',
-          position: 4,
-          name: 'Plan Ishrane i Savetovanje',
-          description: 'Održive smernice i zdravi obroci bez rigoroznih dijeta prilagođeni zaposlenim ljudima.',
-          provider: { '@type': 'SportsActivityLocation', name: 'NEW FITEMS' },
-        },
-      ],
-    },
-  },
-  stories: {
-    path: '/iskustva',
-    title: 'Iskustva i Rezultati Klijenata · Transformacije u NEW FITEMS Studiju',
-    description: 'Pročitajte utiske klijentkinja i pogledajte stvarne video rezultate sa treninga u Novoj Pazovi. Gubitak centimetara, zatezanje i energija za 30–90 dana.',
-    keywords: 'EMS rezultati iskustva, transformacije pre i posle Nova Pazova, utisci vezbaca, mrsavljenje zene iskustva, video snimci treninga',
-    ogImage: `${BASE_URL}/assets/hero_blend_image.jpg`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'ItemPage',
-      '@id': `${BASE_URL}/iskustva#reviews`,
-      url: `${BASE_URL}/iskustva`,
-      name: 'Iskustva Klijenata i Rezultati - New Fitems',
-      description: 'Zabeleženi autentični rezultati i video snimci vežbača u Novoj Pazovi.',
-      mainEntity: {
-        '@type': 'SportsActivityLocation',
-        name: 'NEW FITEMS',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '5.0',
-          reviewCount: '48',
-        },
-      },
-    },
-  },
-  pricing: {
-    path: '/cenovnik',
-    title: '3u1 Paket · Black Friday −15% (11.900 din) | NEW FITEMS',
-    description: 'Black Friday 3u1 paket: vakuum trening (30 min), madero roller (15 min) i EMS tretman (30 min), 2 dolaska nedeljno uz trenera. 11.900 din mesečno do 30. novembra.',
-    keywords: '3u1 paket cena Nova Pazova, Black Friday EMS popust, vakuum trening madero roller cena, cenovnik New Fitems Nova Pazova',
-    ogImage: 'https://64.media.tumblr.com/7b1c6284676c98713e149ec851cce6eb/822f13a412d29853-53/s2048x3072/8d5e2a3040cb212763ededa0c87bb9b379e0910b.jpg',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'OfferCatalog',
-      '@id': `${BASE_URL}/cenovnik#pricing`,
-      url: `${BASE_URL}/cenovnik`,
-      name: 'Black Friday 3u1 Paket - New Fitems',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          name: '3u1 Paket (Black Friday −15%)',
-          price: '11900',
-          priceCurrency: 'RSD',
-          description: 'Vakuum trening 30 min + Madero roller 15 min + EMS tretman 30 min, 2 dolaska nedeljno (8 dolazaka mesečno) uz trenera.',
-        },
-      ],
-    },
-  },
-  contact: {
-    path: '/kontakt',
-    title: 'Kontakt i Lokacija · Kralja Petra I Karađorđevića 87 | NEW FITEMS',
-    description: 'Adresa i kontakt EMS studija New Fitems: Kralja Petra I Karađorđevića 87, Nova Pazova. Pozovite +381 69 270 7889 ili pošaljite online rezervaciju termina.',
-    keywords: 'New Fitems adresa, gde se nalazi New Fitems, Kralja Petra I 87 Nova Pazova, telefon studio, radno vreme, zakazivanje termina',
-    ogImage: `${BASE_URL}/assets/hero_blend_image.jpg`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'ContactPage',
-      '@id': `${BASE_URL}/kontakt#contact`,
-      url: `${BASE_URL}/kontakt`,
-      name: 'Kontakt i Lokacija - New Fitems',
-      mainEntity: {
-        '@type': 'SportsActivityLocation',
-        name: 'NEW FITEMS Nova Pazova',
-        telephone: '+381692707889',
-        email: 'newfitems.oxybaric@gmail.com',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Kralja Petra I Karađorđevića 87',
-          addressLocality: 'Nova Pazova',
-          postalCode: '22330',
-          addressCountry: 'RS',
-        },
-      },
-    },
+const DEFAULT_SEO: PageSEO = {
+  path: '/',
+  title: 'New Fitems – Studio za telesne transformacije | Nova Pazova',
+  description:
+    'Transformacija tela za ljude koji nemaju vremena. Kratki treninzi snage, vođena ishrana i redovno merenje u New Fitems studiju u Novoj Pazovi.',
+  keywords:
+    'New Fitems Nova Pazova, transformacija tela, trening snage, vođena ishrana, vakum trake, EMS trening, EMS Sculpt, madero roler',
+  ogImage: `${BASE_URL}/images/hero-trener-klijentkinja.jpg`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${BASE_URL}/#webpage`,
+    url: `${BASE_URL}/`,
+    name: 'New Fitems – Studio za telesne transformacije',
+    description:
+      'Kratki treninzi snage, vođena ishrana i redovno merenje u New Fitems studiju u Novoj Pazovi.',
+    inLanguage: 'sr',
   },
 };
 
-/**
- * Route mapping for clean URLs
- */
+export const PAGE_SEO_DATA: Record<PageId, PageSEO> = {
+  home: DEFAULT_SEO,
+  concept: { ...DEFAULT_SEO, path: '/koncept' },
+  services: { ...DEFAULT_SEO, path: '/usluge' },
+  stories: { ...DEFAULT_SEO, path: '/iskustva' },
+  pricing: { ...DEFAULT_SEO, path: '/cenovnik' },
+  contact: { ...DEFAULT_SEO, path: '/kontakt' },
+};
+
 export const ROUTE_TO_PAGE: Record<string, PageId> = {
   '/': 'home',
-  '/black-friday': 'home',
   '/pocetna': 'home',
   '/home': 'home',
-  '/koncept': 'concept',
-  '/brend-koncept': 'concept',
-  '/concept': 'concept',
+  '/koncept': 'home',
+  '/metod': 'home',
   '/usluge': 'home',
-  '/sprave': 'home',
-  '/trening': 'home',
-  '/services': 'home',
-  '/iskustva': 'stories',
-  '/transformacije': 'stories',
-  '/rezultati': 'stories',
-  '/stories': 'stories',
-  '/cenovnik': 'pricing',
-  '/cene': 'pricing',
-  '/pricing': 'pricing',
-  '/kontakt': 'contact',
-  '/lokacija': 'contact',
-  '/contact': 'contact',
+  '/alati': 'home',
+  '/iskustva': 'home',
+  '/rezultati': 'home',
+  '/cenovnik': 'home',
+  '/programi': 'home',
+  '/tim': 'home',
+  '/kontakt': 'home',
 };
 
 export const PAGE_TO_ROUTE: Record<PageId, string> = {
@@ -215,81 +69,12 @@ export const PAGE_TO_ROUTE: Record<PageId, string> = {
   contact: '/kontakt',
 };
 
-/**
- * Helper to dynamically update the document <head> when navigating
- */
 export function updateDocumentSEO(pageId: PageId): void {
   const seo = PAGE_SEO_DATA[pageId] || PAGE_SEO_DATA.home;
-
-  // 1. Update Title
   document.title = seo.title;
 
-  // 2. Update Meta Description
-  let metaDesc = document.querySelector('meta[name="description"]');
-  if (!metaDesc) {
-    metaDesc = document.createElement('meta');
-    metaDesc.setAttribute('name', 'description');
-    document.head.appendChild(metaDesc);
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute('content', seo.description);
   }
-  metaDesc.setAttribute('content', seo.description);
-
-  // 3. Update Meta Keywords
-  let metaKeywords = document.querySelector('meta[name="keywords"]');
-  if (!metaKeywords) {
-    metaKeywords = document.createElement('meta');
-    metaKeywords.setAttribute('name', 'keywords');
-    document.head.appendChild(metaKeywords);
-  }
-  metaKeywords.setAttribute('content', seo.keywords);
-
-  // 4. Update Canonical Link
-  const fullCanonicalUrl = `${BASE_URL}${seo.path}`;
-  let linkCanonical = document.querySelector('link[rel="canonical"]');
-  if (!linkCanonical) {
-    linkCanonical = document.createElement('link');
-    linkCanonical.setAttribute('rel', 'canonical');
-    document.head.appendChild(linkCanonical);
-  }
-  linkCanonical.setAttribute('href', fullCanonicalUrl);
-
-  // 5. Update OpenGraph Tags
-  const updateMetaProperty = (property: string, content: string) => {
-    let el = document.querySelector(`meta[property="${property}"]`);
-    if (!el) {
-      el = document.createElement('meta');
-      el.setAttribute('property', property);
-      document.head.appendChild(el);
-    }
-    el.setAttribute('content', content);
-  };
-
-  updateMetaProperty('og:title', seo.title);
-  updateMetaProperty('og:description', seo.description);
-  updateMetaProperty('og:url', fullCanonicalUrl);
-  updateMetaProperty('og:image', seo.ogImage);
-
-  // 6. Update Twitter Tags
-  const updateMetaName = (name: string, content: string) => {
-    let el = document.querySelector(`meta[name="${name}"]`);
-    if (!el) {
-      el = document.createElement('meta');
-      el.setAttribute('name', name);
-      document.head.appendChild(el);
-    }
-    el.setAttribute('content', content);
-  };
-
-  updateMetaName('twitter:title', seo.title);
-  updateMetaName('twitter:description', seo.description);
-  updateMetaName('twitter:image', seo.ogImage);
-
-  // 7. Inject / Update Page-Specific Schema.org JSON-LD
-  let scriptSchema = document.getElementById('schema-page-specific');
-  if (!scriptSchema) {
-    scriptSchema = document.createElement('script');
-    scriptSchema.id = 'schema-page-specific';
-    scriptSchema.setAttribute('type', 'application/ld+json');
-    document.head.appendChild(scriptSchema);
-  }
-  scriptSchema.textContent = JSON.stringify(seo.schema, null, 2);
 }

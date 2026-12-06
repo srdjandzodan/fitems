@@ -6,85 +6,22 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- 1. Početna stranica (Black Friday 3u1) -->
   <url>
     <loc>https://newfitems.com/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.00</priority>
     <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newfitems.com/" />
     <image:image>
-      <image:loc>https://newfitems.com/assets/hero_blend_image.jpg</image:loc>
-      <image:title>NEW FITEMS · Black Friday 3u1 Paket Nova Pazova</image:title>
-      <image:caption>3u1 paket: vakuum trening, madero roller i EMS tretman u Novoj Pazovi</image:caption>
-    </image:image>
-  </url>
-
-  <!-- 1b. Black Friday Landing ruta -->
-  <url>
-    <loc>https://newfitems.com/black-friday</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.98</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/black-friday" />
-  </url>
-
-  <!-- 2. Brend Koncept -->
-  <url>
-    <loc>https://newfitems.com/koncept</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/koncept" />
-  </url>
-
-  <!-- 3. Sprave & Usluge -->
-  <url>
-    <loc>https://newfitems.com/usluge</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/usluge" />
-    <image:image>
-      <image:loc>https://64.media.tumblr.com/7069e0c06abed0c8c0a2143be18db975/6de5ed117d7b0ed3-63/s2048x3072/80c53ff40bb4ff137cee2c243f9ff17ee20a993d.jpg</image:loc>
-      <image:title>EMS Vođeni Trening Odela i Tehnologija</image:title>
+      <image:loc>https://newfitems.com/images/hero-trener-klijentkinja.jpg</image:loc>
+      <image:title>New Fitems – Studio za telesne transformacije | Nova Pazova</image:title>
+      <image:caption>Transformacija tela za ljude koji nemaju vremena u New Fitems studiju u Novoj Pazovi</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://64.media.tumblr.com/5677d53408918f07d4e93d302f5dbb3e/6de5ed117d7b0ed3-27/s2048x3072/ae385b6e1cab2f976ef431bda945fc28fa2ef42a.jpg</image:loc>
-      <image:title>Vakum Sprava sa Infracrvenim Svetlima</image:title>
+      <image:loc>https://newfitems.com/images/studio-vakum-traka.jpg</image:loc>
+      <image:title>New Fitems studio Nova Pazova – vakum trake</image:title>
     </image:image>
-    <image:image>
-      <image:loc>https://64.media.tumblr.com/a8003352326c3c01d244dccc74ced654/6de5ed117d7b0ed3-5e/s2048x3072/ef2517e1d45fa6ef6c8c29d5c7461f398dd721a9.jpg</image:loc>
-      <image:title>Madero Roler Masaža za Zatezanje i Celulit</image:title>
-    </image:image>
-  </url>
-
-  <!-- 4. Iskustva & Rezultati -->
-  <url>
-    <loc>https://newfitems.com/iskustva</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/iskustva" />
-  </url>
-
-  <!-- 5. Cenovnik & Paketi -->
-  <url>
-    <loc>https://newfitems.com/cenovnik</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/cenovnik" />
-  </url>
-
-  <!-- 6. Kontakt & Lokacija -->
-  <url>
-    <loc>https://newfitems.com/kontakt</loc>
-    <lastmod>2026-10-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="sr" href="https://newfitems.com/kontakt" />
   </url>
 
 </urlset>

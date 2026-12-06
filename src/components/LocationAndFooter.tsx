@@ -1,192 +1,49 @@
 import React from 'react';
-import { MapPin, Phone, Instagram, Facebook, Mail, ExternalLink, Clock, ArrowRight } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
 
 interface LocationAndFooterProps {
-  onNavigate: (page: string) => void;
-  onOpenBooking: () => void;
+  onScrollToSection: (sectionId: string) => void;
 }
 
-export const LocationAndFooter: React.FC<LocationAndFooterProps> = ({
-  onNavigate,
-  onOpenBooking
-}) => {
+export const LocationAndFooter: React.FC<LocationAndFooterProps> = ({ onScrollToSection }) => {
   return (
-    <footer className="bg-[#000000] text-[#FAF3EB] pt-14 pb-24 md:pb-12 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10 items-start">
-          
-          {/* Logo & Concept column */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src="https://64.media.tumblr.com/4c9afc8a1321f2ee4a9d3a0bc5032ec4/e27a06b482c9590f-11/s2048x3072/30d185a435993ee9d11123fa54d43579535e5139.jpg"
-                alt="New Fit EMS Logo"
-                referrerPolicy="no-referrer"
-                className="h-9 sm:h-11 w-auto object-contain"
-              />
-              <span className="font-['Caveat'] text-2xl text-[#CFF3CF]">
-                Nova Pazova
-              </span>
-            </div>
-
-            <p className="text-xs text-stone-400 leading-relaxed max-w-sm">
-              Savremeni EMS fitness studio sa modernim spravama i kratkim treninzima od 30 minuta, idealnim za zauzete žene i muškarce koji žele maksimalne efekte.
-            </p>
-
-            <div className="pt-2 flex items-center gap-3">
-              <a
-                href={CONTACT_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#CFF3CF] hover:text-black flex items-center justify-center transition-colors text-white"
-                title="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href={CONTACT_INFO.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#CFF3CF] hover:text-black flex items-center justify-center transition-colors text-white"
-                title="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href={CONTACT_INFO.tiktokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#CFF3CF] hover:text-black flex items-center justify-center transition-colors text-white text-xs font-bold"
-                title="TikTok"
-              >
-                Tk
-              </a>
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#CFF3CF] hover:text-black flex items-center justify-center transition-colors text-white"
-                title="Email upit"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Page Links */}
-          <div className="md:col-span-3 space-y-3">
-            <span className="font-['Montserrat'] font-extrabold text-sm uppercase tracking-wider text-stone-300 block">
-              Stranice sajta
-            </span>
-            <nav aria-label="Footer navigacija" className="flex flex-col gap-2 text-xs text-stone-400">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('home');
-                }}
-                className="text-left hover:text-[#CFF3CF] transition-colors cursor-pointer"
-              >
-                Početna
-              </a>
-              <a
-                href="/koncept"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('concept');
-                }}
-                className="text-left hover:text-[#CFF3CF] transition-colors cursor-pointer"
-              >
-                Brend koncept & tim
-              </a>
-              <a
-                href="/iskustva"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('stories');
-                }}
-                className="text-left hover:text-[#CFF3CF] transition-colors cursor-pointer"
-              >
-                Iskustva klijenata
-              </a>
-              <a
-                href="/cenovnik"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('pricing');
-                }}
-                className="text-left hover:text-[#CFF3CF] transition-colors cursor-pointer"
-              >
-                Cenovnik & paketi
-              </a>
-              <a
-                href="/kontakt"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('contact');
-                }}
-                className="text-left hover:text-[#CFF3CF] transition-colors cursor-pointer"
-              >
-                Lokacija & kontakt
-              </a>
-            </nav>
-          </div>
-
-          {/* Studio Contact Info */}
-          <div className="md:col-span-4 space-y-3">
-            <span className="font-['Montserrat'] font-extrabold text-sm uppercase tracking-wider text-stone-300 block">
-              Studio & Zakazivanje
-            </span>
-            <div className="space-y-2.5 text-xs text-stone-400">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#CFF3CF] shrink-0 mt-0.5" />
-                <span>{CONTACT_INFO.address}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#CFF3CF] shrink-0" />
-                <a href={`tel:${CONTACT_INFO.phone}`} className="hover:text-white">
-                  {CONTACT_INFO.phoneDisplay}
-                </a>
-              </div>
-              <div className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#CFF3CF] shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <span className="block">{CONTACT_INFO.workingHours.weekdays}</span>
-                  <span className="block">{CONTACT_INFO.workingHours.saturday}</span>
-                  <span className="block text-stone-500">{CONTACT_INFO.workingHours.sunday}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={onOpenBooking}
-                className="bg-[#CFF3CF] hover:bg-[#b5f0b5] text-black font-['Montserrat'] font-extrabold uppercase text-xs tracking-wider px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 cursor-pointer"
-              >
-                <span>Zakaži probni termin</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
+    <>
+      <footer className="border-t border-[#22251D] py-7 bg-[#0E0F0C]">
+        <div className="max-w-[1200px] mx-auto px-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-[13px] text-[#B5B9AA]">
+          <span className="flex items-center gap-2.5">
+            <img
+              src="/images/logo-beli.png"
+              alt="New Fitems"
+              referrerPolicy="no-referrer"
+              className="h-7 w-auto block shrink-0"
+            />
+            <span>Studio za telesne transformacije · Nova Pazova</span>
+          </span>
+          <span>© {new Date().getFullYear()} Sportsko fitnes udruženje „New Fitems”</span>
         </div>
+      </footer>
 
-        {/* Bottom Credits */}
-        <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-3">
-          <div>
-            © {new Date().getFullYear()} NEW FITEMS · Savremeni fitness studio Nova Pazova.
-          </div>
-          <div className="flex items-center gap-4 text-stone-400 text-[11px]">
-            <span>EMS tehnologija</span>
-            <span>•</span>
-            <span>Vakum kapsula</span>
-            <span>•</span>
-            <span>Maderoterapija</span>
-          </div>
-        </div>
-
+      {/* Mobile Sticky Bottom CTA Bar */}
+      <div className="md:hidden fixed inset-x-0 bottom-0 z-50 flex items-center gap-2.5 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] bg-[#0E0F0C]/95 backdrop-blur-md border-t border-[#2E3128]">
+        <a
+          href="#prijava"
+          onClick={(e) => {
+            e.preventDefault();
+            onScrollToSection('prijava');
+          }}
+          className="flex-1 min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#C8F03C] hover:bg-[#E2FF7A] text-[#0E0F0C] font-bold text-[15px] transition-colors whitespace-nowrap"
+        >
+          Zakaži besplatno
+        </a>
+        <a
+          href={`tel:${CONTACT_INFO.phone}`}
+          aria-label="Pozovi studio"
+          className="w-12 h-12 shrink-0 rounded-full border-[1.5px] border-[#4A4D44] hover:border-[#C8F03C] flex items-center justify-center text-[#F4F5EF] transition-colors"
+        >
+          <Phone className="w-5 h-5" />
+        </a>
       </div>
-    </footer>
+    </>
   );
 };

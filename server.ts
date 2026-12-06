@@ -57,6 +57,7 @@ interface EmailPayload {
   name: string;
   phone: string;
   service?: string;
+  goal?: string;
   timePreference?: string;
   email?: string;
   message?: string;
@@ -68,12 +69,15 @@ const handleSendEmail = async (req: Request, res: Response): Promise<void> => {
     const {
       name,
       phone,
-      service = 'EMS Vođeni Trening',
+      service = 'Besplatna konsultacija',
+      goal = '',
       timePreference = 'Nije navedeno',
       email = '',
       message = '',
       source = 'Website Form'
     } = req.body as EmailPayload;
+
+    const goalDisplay = goal || timePreference;
 
     if (!name || !phone) {
       res.status(400).json({
@@ -109,7 +113,7 @@ Email: ${email || 'Nije unet'}
 DETALJI TERMINA:
 ----------------
 Izabrani program: ${service}
-Željeni deo dana: ${timePreference}
+Glavni cilj: ${goalDisplay}
 Dodatna poruka: ${message || 'Nema dodatnih napomena'}
 
 Studio: Kralja Petra I Karađorđevića 87, Nova Pazova
@@ -143,7 +147,7 @@ Telefon studija: +381 69 270 7889
     <div class="header">
       <span class="badge">Novi upit sa sajta</span>
       <h1>NEW FITEMS</h1>
-      <p>Studio za individualne EMS treninge · Nova Pazova</p>
+      <p>Studio za telesne transformacije · Nova Pazova</p>
     </div>
     <div class="body">
       <div class="section-title">Podaci o klijentu</div>
@@ -166,10 +170,10 @@ Telefon studija: +381 69 270 7889
           <td class="value"><strong>${service}</strong></td>
         </tr>
         <tr>
-          <td class="label">Željeni termin:</td>
-          <td class="value">${timePreference}</td>
+          <td class="label">Glavni cilj:</td>
+          <td class="value">${goalDisplay}</td>
         </tr>
-        ${message ? `<tr><td class="label">Poruka:</td><td class="value">${message}</td></tr>` : ''}
+        ${message ? `<tr><td class="label">Napomena:</td><td class="value">${message}</td></tr>` : ''}
         <tr>
           <td class="label">Vreme prispeća:</td>
           <td class="value" style="color: #78716c;">${timestamp}</td>
